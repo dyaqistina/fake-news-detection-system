@@ -176,7 +176,7 @@ st.markdown(
         padding: 14px 8px !important;
         margin: 0 !important;
         box-shadow: none;
-        font-size: 13px !important;
+        font-size: 16px !important;
         font-weight: 700;
         line-height: 1.6 !important;
         white-space: nowrap !important;
@@ -187,6 +187,7 @@ st.markdown(
         display: block !important;
         margin: 0 !important;
         padding: 0 !important;
+        font-size: 16px !important;
         line-height: 1.45 !important;
         overflow: visible !important;
         white-space: nowrap !important;
@@ -284,6 +285,86 @@ st.markdown(
     .quick-info h4 { color: #456B89; margin-top: 0; }
     .quick-info p { color: #687987; font-size: 14px; line-height: 1.75; }
 
+    /* Before You Check Guide Card (Redesigned - Larger Text, No Test Samples) */
+    .guide-card {
+        background: #FFFFFF;
+        border: 1px solid #DCE3E7;
+        border-top: 4px solid #345A78;
+        border-radius: 19px;
+        padding: 26px 24px;
+        box-shadow: 0 7px 22px rgba(32,56,75,.045);
+    }
+
+    .guide-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #20384B;
+        margin: 0 0 18px 0;
+        letter-spacing: -0.02em;
+    }
+
+    .guide-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .guide-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: #F8FAFC;
+        border: 1px solid #E8EFF4;
+        border-radius: 14px;
+        padding: 16px;
+    }
+
+    .guide-item.warning {
+        background: #FEFCE8;
+        border-color: #FEF08A;
+    }
+
+    .guide-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #E3ECF2;
+        color: #345A78;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    .guide-item.warning .guide-icon {
+        background: #FEF08A;
+        color: #B45309;
+    }
+
+    .guide-item h4 {
+        margin: 0 0 5px 0 !important;
+        font-size: 15.5px !important;
+        font-weight: 750 !important;
+        color: #20384B !important;
+        letter-spacing: 0 !important;
+    }
+
+    .guide-item.warning h4 {
+        color: #92400E !important;
+    }
+
+    .guide-item p {
+        margin: 0 !important;
+        font-size: 14px !important;
+        line-height: 1.58 !important;
+        color: #687987 !important;
+    }
+
+    .guide-item.warning p {
+        color: #A16207 !important;
+    }
+
     .best-line {
         background: linear-gradient(100deg, #E3ECF2, #EDF1EF);
         border: 1px solid #D2DEE5;
@@ -333,6 +414,15 @@ st.markdown(
         background: #FFFFFF;
         border: 1px solid #D5DEE4;
         border-radius: 12px;
+    }
+
+    /* "News Title" & "News Content" */
+    .stTextInput label p,
+    .stTextArea label p {
+        font-size: 16.5px !important;
+        font-weight: 700 !important;
+        color: #20384B !important;
+        margin-bottom: 4px !important;
     }
 
     [data-testid="stAlert"] { border-radius: 13px; }
@@ -897,7 +987,7 @@ if page == "Dashboard Overview":
 elif page == "News Checker":
 
     input_column, guide_column = st.columns(
-        [1.7, 0.8],
+        [1.7, 0.85],
         gap="large"
     )
 
@@ -910,7 +1000,7 @@ elif page == "News Checker":
 
         article = st.text_area(
             "News Content",
-            height=300,
+            height=350,
             placeholder="Paste the news article here"
         )
 
@@ -1020,27 +1110,57 @@ elif page == "News Checker":
     with guide_column:
 
         st.markdown(
-            """
-            <div class="quick-info">
-                <h4>Before You Check</h4>
-                <p>
-                    📰 <b>Complete article:</b>
-                    Include the headline and article content.
-                </p>
-                <p>
-                    🌐 <b>Language:</b>
-                    The model was developed using English news articles.
-                </p>
-                <p>
-                    ⚠️ <b>Important:</b>
-                    The prediction is based on learned text patterns
-                    and does not check current information online.
-                </p>
+            textwrap.dedent("""
+            <div class="guide-card">
+                <div class="guide-title">BEFORE YOU CHECK</div>
+                <div class="guide-list">
+                    <div class="guide-item">
+                        <div class="guide-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h5>Complete Article</h5>
+                            <p>Include both the headline and full article body for better accuracy.</p>
+                        </div>
+                    </div>
+                    <div class="guide-item">
+                        <div class="guide-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h5>English Language Only</h5>
+                            <p>The model was trained exclusively on English news articles.</p>
+                        </div>
+                    </div>
+                    <div class="guide-item warning">
+                        <div class="guide-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h5>Important Disclaimer</h5>
+                            <p>Predictions rely on learned text patterns and do not fact-check live online sources.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            """,
+            """),
             unsafe_allow_html=True
         )
-        
+
+
 # ============================================================
 # PAGE 3 — ABOUT
 # ============================================================
