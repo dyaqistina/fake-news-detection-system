@@ -1,0 +1,37 @@
+{
+  "best_model": "Support Vector Machine",
+  "selection_metric": "cv_f1_score",
+  "label_names": {
+    "0": "Real",
+    "1": "Fake"
+  },
+  "dataset_cleaning": {
+    "original_rows": 72134,
+    "usable_rows": 63676,
+    "removed_rows": 8458,
+    "class_distribution": {
+      "Real": 34790,
+      "Fake": 28886
+    }
+  },
+  "data_split": {
+    "training_rows": 50940,
+    "testing_rows": 12736,
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "tfidf": {
+    "feature": "unigram",
+    "normalisation": "L2",
+    "max_features": 50000,
+    "min_df": 2,
+    "max_df": 0.95,
+    "fit_scope": "training data only through the scikit-learn pipeline"
+  },
+  "evaluation_average": "weighted",
+  "confusion_matrices": {
+    "Naive Bayes": "results/naive_bayes_confusion_matrix.csv",
+    "Random Forest": "results/random_forest_confusion_matrix.csv",
+    "Support Vector Machine": "results/support_vector_machine_confusion_matrix.csv"
+  }
+}
