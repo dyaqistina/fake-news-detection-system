@@ -10,8 +10,8 @@
     "usable_rows": 63676,
     "removed_rows": 8458,
     "class_distribution": {
-      "Real": 34790,
-      "Fake": 28886
+      "Fake": 34790,
+      "Real": 28886
     }
   },
   "data_split": {
