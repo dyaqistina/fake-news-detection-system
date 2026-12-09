@@ -484,7 +484,6 @@ def load_model():
 # LOAD METADATA
 # ============================================================
 
-@st.cache_data
 def load_metadata():
     if not METADATA_FILE.exists():
         return {}
