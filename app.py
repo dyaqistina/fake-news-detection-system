@@ -528,8 +528,8 @@ best_model = metadata.get("best_model", "Not available")
 label_names = metadata.get(
     "label_names",
     {
-        "0": "Fake",
-        "1": "Real"
+        "0": "Real",
+        "1": "Fake"
     }
 )
 
