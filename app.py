@@ -1013,7 +1013,7 @@ if page == "Dashboard Overview":
             lowest = min(missed_rates, key=missed_rates.get)
             highest = max(missed_rates, key=missed_rates.get)
             st.markdown(
-                f'<div class="best-line">💡 <b style="font-size:24px;">Best at Identifying Fake News</b><br>'
+                f'<div class="best-line">💡 <b style="font-size:20px;">Best at Identifying Fake News</b><br>'
                 f'<span style="font-size:17px;">{lowest} achieves the lowest false negative rate '
                 f'({missed_rates[lowest]:.1f}%), meaning it is less likely to misclassify fake news '
                 f'as real news compared to the other models.</span></div>',
