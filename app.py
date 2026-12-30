@@ -399,7 +399,7 @@ st.markdown(
 
     .guide-item p {
         margin: 0 !important;
-        font-size: 16px !important;
+        font-size: 17px !important;
         line-height: 1.58 !important;
         color: #687987 !important;
     }
@@ -451,6 +451,8 @@ st.markdown(
     .st-key-check_news_button button * {
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
+        font-size: 18px !important;
+        font-weight: 750 !important;
     }
 
     .stTextInput input, .stTextArea textarea {
@@ -462,7 +464,7 @@ st.markdown(
     /* "News Title" & "News Content" */
     .stTextInput label p,
     .stTextArea label p {
-        font-size: 18px !important;
+        font-size: 20px !important;
         font-weight: 700 !important;
         color: #20384B !important;
         margin-bottom: 4px !important;
@@ -931,7 +933,7 @@ if page == "Dashboard Overview":
 
     def cm_label(text):
         return (
-            f'<div style="font-size:11px;color:#687987;'
+            f'<div style="font-size:14px;color:#687987;'
             f'text-align:center;font-weight:700;">{text}</div>'
         )
 
@@ -946,7 +948,7 @@ if page == "Dashboard Overview":
         return (
             f'<div style="{styles[kind]}border-radius:10px;padding:26px 4px;'
             f'text-align:center;line-height:1.3;">'
-            f'<div style="font-size:22px;font-weight:800;">{main_value}</div>'
+            f'<div style="font-size:24px;font-weight:800;">{main_value}</div>'
             f'</div>'
         )
 
@@ -977,7 +979,7 @@ if page == "Dashboard Overview":
                 border = "2px solid #456B89" if is_best else "1px solid #DCE3E7"
                 badge = (
                     '<span style="background:#E3ECF2;color:#294B67;'
-                    'padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;'
+                    'padding:4px 10px;border-radius:20px;font-size:13px;font-weight:800;'
                     'white-space:nowrap;">🏆 Best Model</span>'
                     if is_best else ""
                 )
@@ -999,7 +1001,7 @@ if page == "Dashboard Overview":
                     f'<div style="background:#FFFFFF;border:{border};border-radius:18px;'
                     f'padding:20px;box-shadow:0 5px 18px rgba(32,56,75,.04);">'
                     f'<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">'
-                    f'<div style="font-size:18px;font-weight:800;color:#20384B;">{display_name}</div>'
+                    f'<div style="font-size:24px;font-weight:800;color:#20384B;">{display_name}</div>'
                     f'{badge}'
                     f'</div>'
                     f'{grid}'
@@ -1012,7 +1014,7 @@ if page == "Dashboard Overview":
             highest = max(missed_rates, key=missed_rates.get)
             st.markdown(
                 f'<div class="best-line">💡 <b>Best at Identifying Fake News</b><br>'
-                f'<span style="font-size:13px;">{lowest} achieves the lowest false negative rate '
+                f'<span style="font-size:17px;">{lowest} achieves the lowest false negative rate '
                 f'({missed_rates[lowest]:.1f}%), meaning it is less likely to misclassify fake news '
                 f'as real news compared to the other models.</span></div>',
                 unsafe_allow_html=True
@@ -1253,7 +1255,7 @@ elif page == "About":
 
     .about-label {
         color: #557D9B;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 800;
         letter-spacing: 1.2px;
         text-transform: uppercase;
@@ -1262,14 +1264,14 @@ elif page == "About":
 
     .about-heading {
         color: #20384B;
-        font-size: 21px;
+        font-size: 24px;
         font-weight: 800;
         margin-bottom: 12px;
     }
 
     .about-description {
         color: #687987;
-        font-size: 15px;
+        font-size: 17px !important;
         line-height: 1.75;
         margin: 0;
     }
@@ -1301,7 +1303,7 @@ elif page == "About":
         align-items: center;
         padding: 10px 0;
         border-bottom: 1px solid #EFF3F6;
-        font-size: 14.5px;
+        font-size: 17px;
     }
 
     .about-stat:last-child {
@@ -1340,7 +1342,7 @@ elif page == "About":
     .about-stat-pct {
         color: #8E9CA6;
         font-weight: 500;
-        font-size: 13px;
+        font-size: 16px;
         margin-left: 4px;
     }
 
@@ -1354,7 +1356,7 @@ elif page == "About":
         color: #294B67;
         padding: 9px 15px;
         border-radius: 10px;
-        font-size: 13.5px;
+        font-size: 17px;
         font-weight: 700;
         margin: 0 7px 9px 0;
     }
@@ -1384,7 +1386,7 @@ elif page == "About":
         padding: 5px 11px;
         border-radius: 6px;
         font-weight: 700;
-        font-size: 12.5px;
+        font-size: 14px;
     }
 
     /* Limitations */
@@ -1393,7 +1395,7 @@ elif page == "About":
         gap: 15px;
         align-items: flex-start;
         color: #687987;
-        font-size: 15px;
+        font-size: 17px;
         line-height: 1.7;
         margin-bottom: 16px;
     }
