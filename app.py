@@ -107,7 +107,7 @@ st.markdown(
     .brand-name {
         display: block !important;
         color: #20384B !important;
-        font-size: 25px !important;
+        font-size: 28px !important;
         font-weight: 800;
         letter-spacing: -0.5px;
         line-height: 1.3 !important;
@@ -120,7 +120,7 @@ st.markdown(
     .brand-sub {
         display: block !important;
         color: #748493 !important;
-        font-size: 12px !important;
+        font-size: 13px !important;
         margin: 3px 0 0 !important;
         letter-spacing: .02em;
         line-height: 1.5 !important;
@@ -176,7 +176,7 @@ st.markdown(
         padding: 14px 8px !important;
         margin: 0 !important;
         box-shadow: none;
-        font-size: 16px !important;
+        font-size: 18px !important;
         font-weight: 700;
         line-height: 1.6 !important;
         white-space: nowrap !important;
@@ -187,7 +187,7 @@ st.markdown(
         display: block !important;
         margin: 0 !important;
         padding: 0 !important;
-        font-size: 16px !important;
+        font-size: 18px !important;
         line-height: 1.45 !important;
         overflow: visible !important;
         white-space: nowrap !important;
@@ -250,7 +250,7 @@ st.markdown(
         border: 1px solid #D0DDE5;
         padding: 7px 13px;
         border-radius: 999px;
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: .11em;
         margin-bottom: 15px;
@@ -258,15 +258,22 @@ st.markdown(
 
     .hero h1 {
         color: #20384B;
-        font-size: clamp(31px, 3.5vw, 42px);
-        line-height: 1.18;
+        font-size: clamp(32px, 5vw, 68px);
+        line-height: 1.08;
         margin: 0 0 18px;
-        font-weight: 750;
-        max-width: 850px;
+        font-weight: 850;
+        max-width: 950px;
         letter-spacing: -0.045em;
     }
 
-    .hero p { color: #607485; font-size: 15px; line-height: 1.7; max-width: 700px; margin: 0; }
+    .hero p { 
+        color: #607485; 
+        font-size: clamp(15px, 1.5vw, 18px);
+        line-height: 1.7; 
+        max-width: 850px; 
+        margin: 0; 
+        }
+        
     .section-note { color: #71808D; font-size: 14px; line-height: 1.7; margin-bottom: 19px; }
 
     /* Cards and panels */
@@ -277,9 +284,28 @@ st.markdown(
         box-shadow: 0 7px 22px rgba(32,56,75,.045);
     }
 
-    .info-card { padding: 22px 21px; min-height: 124px; border-top: 3px solid #AFC5D5; }
-    .info-card h4 { color: #718393; font-size: 11px; margin: 0 0 13px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
-    .info-card p { color: #294B67; font-size: 23px; font-weight: 850; margin: 0; letter-spacing: -.5px; }
+    .info-card { 
+        padding: 22px 21px; 
+        min-height: 124px; 
+        border-top: 3px solid #AFC5D5; 
+        }
+        
+    .info-card h4 { 
+        color: #718393; 
+        font-size: 13px; 
+        margin: 0 0 13px; 
+        font-weight: 800; 
+        letter-spacing: .09em; 
+        text-transform: uppercase; 
+        }
+        
+    .info-card p { 
+        color: #294B67; 
+        font-size: clamp (23px, 2.3vw, 30px); 
+        font-weight: 850;     
+        margin: 0;    
+        letter-spacing: -.5px; 
+        }
 
     .quick-info { padding: 24px; margin-bottom: 17px; }
     .quick-info h4 { color: #456B89; margin-top: 0; }
@@ -597,7 +623,8 @@ if page == "Dashboard Overview":
         """
         <div class="hero">
             <span class="hero-badge">TEXT-BASED MACHINE LEARNING</span>
-            <h1>Understand the patterns behind online news.</h1>
+            <h1>Understand the patterns<br>
+            <span style="color: #557D9B;">behind online news.</span></h1>
             <p>Explore fake news classification using Natural Language Processing and machine learning, and compare the performance of three trained models.</p>
         </div>
         """,
