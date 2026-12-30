@@ -274,7 +274,12 @@ st.markdown(
         margin: 0; 
         }
         
-    .section-note { color: #71808D; font-size: 14px; line-height: 1.7; margin-bottom: 19px; }
+    .section-note { 
+        color: #71808D; 
+        font-size: 17px !important; 
+        line-height: 1.7; 
+        margin-bottom: 19px; 
+        }
 
     /* Cards and panels */
     .info-card, .quick-info {
@@ -292,7 +297,7 @@ st.markdown(
         
     .info-card h4 { 
         color: #718393; 
-        font-size: 13px; 
+        font-size: 15px !important; 
         margin: 0 0 13px; 
         font-weight: 800; 
         letter-spacing: .09em; 
@@ -301,15 +306,27 @@ st.markdown(
         
     .info-card p { 
         color: #294B67; 
-        font-size: clamp (23px, 2.3vw, 30px); 
+        font-size: clamp(23px, 2.3vw, 30px) !important; 
         font-weight: 850;     
         margin: 0;    
         letter-spacing: -.5px; 
         }
 
-    .quick-info { padding: 24px; margin-bottom: 17px; }
-    .quick-info h4 { color: #456B89; margin-top: 0; }
-    .quick-info p { color: #687987; font-size: 14px; line-height: 1.75; }
+    .quick-info { 
+        padding: 24px; 
+        margin-bottom: 17px; 
+        }
+        
+    .quick-info h4 { 
+        color: #456B89; 
+        margin-top: 0; 
+        }
+        
+    .quick-info p { 
+        color: #687987; 
+        font-size: 14px;
+        line-height: 1.75; 
+        }
 
     /* Before You Check Guide Card (Redesigned - Larger Text, No Test Samples) */
     .guide-card {
@@ -322,7 +339,7 @@ st.markdown(
     }
 
     .guide-title {
-        font-size: 22px;
+        font-size: 24px;
         font-weight: 800;
         color: #20384B;
         margin: 0 0 18px 0;
@@ -382,7 +399,7 @@ st.markdown(
 
     .guide-item p {
         margin: 0 !important;
-        font-size: 14px !important;
+        font-size: 16px !important;
         line-height: 1.58 !important;
         color: #687987 !important;
     }
@@ -403,7 +420,7 @@ st.markdown(
     }
 
     /* Result states */
-    .result-box { padding: 23px; border-radius: 15px; text-align: center; font-size: 22px; font-weight: 800; margin-top: 18px; }
+    .result-box { padding: 23px; border-radius: 15px; text-align: center; font-size: 26px; font-weight: 800; margin-top: 18px; }
     .fake-result { background: #FCEDEC; color: #9D4545; border: 1px solid #EBCACA; }
     .real-result { background: #EAF4EE; color: #347052; border: 1px solid #C8DFD1; }
 
@@ -445,7 +462,7 @@ st.markdown(
     /* "News Title" & "News Content" */
     .stTextInput label p,
     .stTextArea label p {
-        font-size: 16.5px !important;
+        font-size: 18px !important;
         font-weight: 700 !important;
         color: #20384B !important;
         margin-bottom: 4px !important;
@@ -785,7 +802,7 @@ if page == "Dashboard Overview":
                     if is_best:
                         badge_html = (
                             '<span style="background:#E3ECF2;color:#294B67;padding:7px 12px;'
-                            'border-radius:20px;font-size:12px;font-weight:800;white-space:nowrap;">'
+                            'border-radius:20px;font-size:13px;font-weight:800;white-space:nowrap;">'
                             '🏆 Best Model</span>'
                         )
 
@@ -815,8 +832,8 @@ if page == "Dashboard Overview":
                         bars_html += (
                             f'<div style="margin-bottom:19px;">'
                             f'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">'
-                            f'<span style="color:#294B67;font-size:14px;">{metric_name}</span>'
-                            f'<span style="color:#20384B;font-size:14px;font-weight:800;">{score:.3f}%</span>'
+                            f'<span style="color:#294B67;font-size:17px;">{metric_name}</span>'
+                            f'<span style="color:#20384B;font-size:18px;font-weight:800;">{score:.3f}%</span>'
                             f'</div>'
                             f'<div style="width:100%;height:11px;background:#E9EEF1;border-radius:20px;overflow:hidden;">'
                             f'<div style="width:{score}%;height:11px;background:{bar_color};border-radius:20px;"></div>'
@@ -830,7 +847,7 @@ if page == "Dashboard Overview":
                         f'<div style="width:55px;height:55px;min-width:55px;display:flex;align-items:center;justify-content:center;border-radius:15px;background:linear-gradient(145deg,#557D9B,#294B67);font-size:24px;">'
                         f'{model_icons[model_name]}'
                         f'</div>'
-                        f'<div style="font-size:20px;font-weight:800;color:#20384B;">{model_name}</div>'
+                        f'<div style="font-size:24px;font-weight:800;color:#20384B;">{model_name}</div>'
                         f'{badge_html}'
                         f'</div>'
                         f'{bars_html}'
