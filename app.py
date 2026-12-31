@@ -6,6 +6,11 @@ import joblib
 import pandas as pd
 import streamlit as st
 
+from langdetect import DetectorFactory, detect_langs
+from lingua import Language, LanguageDetectorBuilder
+
+DetectorFactory.seed = 0
+
 # ============================================================
 # FILE PATHS
 # ============================================================
@@ -524,6 +529,46 @@ st.markdown(
 def load_model():
     return joblib.load(MODEL_FILE)
 
+# ============================================================
+# ENGLISH LANGUAGE VALIDATION
+# ============================================================
+
+@st.cache_resource
+def load_language_detector():
+    return LanguageDetectorBuilder.from_languages(
+        Language.ENGLISH,
+        Language.MALAY,
+        Language.INDONESIAN
+    ).build()
+
+
+def is_english_article(article_text):
+    try:
+        languages = detect_langs(article_text)
+        primary = languages[0] if languages else None
+
+        regional = load_language_detector().detect_language_of(article_text)
+
+        general_code = primary.lang if primary is not None else "unknown"
+        confidence = primary.prob if primary is not None else 0.0
+        regional_name = regional.name if regional is not None else "UNKNOWN"
+
+        print(
+            f"[Language validation v2] "
+            f"langdetect={general_code} ({confidence:.1%}), "
+            f"lingua={regional_name}",
+            flush=True
+        )
+
+        return (
+            general_code == "en"
+            and confidence >= 0.90
+            and regional == Language.ENGLISH
+        )
+
+    except Exception as error:
+        print(f"[Language validation v2] Detection failed: {error}", flush=True)
+        return False
 
 # ============================================================
 # LOAD METADATA
@@ -1084,6 +1129,13 @@ elif page == "News Checker":
                 st.warning(
                     "The article content is too short. "
                     "Please provide more information."
+                )
+
+            elif not is_english_article(clean_article):
+                st.error(
+                    "English-language article required. "
+                    "This system only supports English news articles. "
+                    "Please enter a complete article written in English."
                 )
 
             elif not MODEL_FILE.exists():
