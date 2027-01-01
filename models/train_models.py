@@ -17,6 +17,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
+
 from sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
@@ -28,7 +29,7 @@ from text_utils import preprocess_text
 RANDOM_STATE = 42
 TEST_SIZE = 0.20
 
-# WELFake label interpretation used in this project:
+# WELFake label:
 # 0 = Real, 1 = Fake
 LABEL_NAMES = {0: "Real", 1: "Fake"}
 
